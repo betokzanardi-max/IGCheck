@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b0b0f">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-192.svg">
+<title>Instagram Beta Monitor</title>
+<style>
+:root{--bg:#0b0b0f;--surface:#14141b;--surface2:#1b1b24;--border:rgba(255,255,255,.08);--text:#f5f7fb;--muted:#a1a8b8;--success:#31d38b;--danger:#ff6b7a;--warning:#f6c453;--grad:linear-gradient(135deg,#f09433 0%,#e6683c 22%,#dc2743 52%,#cc2366 75%,#bc1888 100%);--shadow:0 18px 50px rgba(0,0,0,.38)}*{box-sizing:border-box;margin:0;padding:0}html,body{height:100%}body{font-family:-apple-system,BlinkMacSystemFont,'Inter',sans-serif;background:radial-gradient(circle at top right, rgba(225,48,108,.15), transparent 28%),radial-gradient(circle at left bottom, rgba(240,148,51,.10), transparent 28%),var(--bg);color:var(--text);-webkit-font-smoothing:antialiased}button,input{font:inherit}button{border:none;cursor:pointer}.app{max-width:760px;margin:0 auto;padding:16px 14px 28px;min-height:100%;display:flex;flex-direction:column;gap:14px}.hero,.card{background:var(--surface);border:1px solid var(--border);border-radius:24px;box-shadow:var(--shadow)}.hero{padding:18px}.row{display:flex;align-items:center;gap:14px}.icon{width:68px;height:68px;border-radius:20px;background:var(--grad);display:grid;place-items:center;flex:none}.icon svg{width:36px;height:36px;fill:#fff}h1{font-size:28px;line-height:1;font-weight:800}.sub{margin-top:6px;color:var(--muted);font-size:13px;line-height:1.45}.pill{display:inline-flex;align-items:center;gap:8px;margin-top:10px;padding:8px 12px;border-radius:999px;background:rgba(246,196,83,.12);color:var(--warning);font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.06em}.pill.run{background:rgba(49,211,139,.12);color:var(--success)}.dot{width:8px;height:8px;border-radius:50%;background:currentColor;animation:pulse 1.25s infinite}@keyframes pulse{50%{transform:scale(.75);opacity:.45}}.card{padding:16px;display:grid;gap:12px}.status{padding:14px;border-radius:18px;background:var(--surface2);border:1px solid var(--border)}.small{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.08em;font-weight:800;margin-bottom:8px}.big{font-size:21px;font-weight:800;line-height:1.2}.desc{margin-top:8px;color:var(--muted);font-size:13px;line-height:1.5}.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.stat{background:var(--surface2);border:1px solid var(--border);border-radius:16px;padding:12px;text-align:center}.stat b{display:block;font-size:22px;font-variant-numeric:tabular-nums}.stat span{display:block;margin-top:6px;color:var(--muted);font-size:11px}.field{display:flex;gap:10px;align-items:center;background:var(--surface2);border:1px solid var(--border);border-radius:16px;padding:12px 14px}.field input{width:100%;border:none;outline:none;background:transparent;color:var(--text);font-size:14px}.toggle{display:flex;justify-content:space-between;gap:12px;align-items:center;background:var(--surface2);border:1px solid var(--border);border-radius:16px;padding:12px 14px}.toggle strong{font-size:14px}.toggle small{display:block;margin-top:4px;color:var(--muted);font-size:12px;line-height:1.45}.switch{width:52px;height:30px;border-radius:999px;background:#23232d;border:1px solid var(--border);position:relative;flex:none}.switch:after{content:'';position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:#fff;transition:.18s}.switch.on{background:linear-gradient(135deg,#dc2743,#bc1888)}.switch.on:after{left:25px}.btnrow{display:flex;gap:10px;flex-wrap:wrap}.btn{min-height:46px;padding:13px 14px;border-radius:16px;font-weight:800;flex:1 1 160px}.primary{background:var(--grad);color:#fff;box-shadow:0 12px 28px rgba(204,35,102,.24)}.secondary{background:var(--surface2);border:1px solid var(--border);color:var(--text)}.danger{background:rgba(255,107,122,.11);border:1px solid rgba(255,107,122,.16);color:var(--danger)}.hint{font-size:11px;color:var(--muted);line-height:1.55}.steps{padding:16px;border-top:1px solid var(--border)}.steps h2{font-size:14px;margin-bottom:10px}.steps ol{padding-left:18px;color:var(--muted);line-height:1.7;font-size:13px}.log{padding:16px;border-top:1px solid var(--border)}.logtop{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}.logtop h2{font-size:13px}.logtop button{background:none;color:var(--muted);text-decoration:underline;font-size:12px}.items{max-height:220px;overflow:auto;border:1px solid var(--border);border-radius:16px;background:var(--surface2)}.item{display:grid;grid-template-columns:76px 1fr;gap:10px;padding:10px 12px;border-bottom:1px solid var(--border)}.item:last-child{border-bottom:none}.time{font-size:11px;color:#768095}.msg{font-size:11px;color:var(--muted);line-height:1.45}.msg.ok{color:var(--success);font-weight:700}.msg.err{color:var(--danger)}.overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.72);backdrop-filter:blur(8px);padding:14px;align-items:center;justify-content:center;z-index:50}.overlay.show{display:flex}.modal{width:min(100%,420px);background:var(--surface);border:1px solid var(--border);border-radius:24px;padding:20px;text-align:center;box-shadow:var(--shadow)}.modal h2{font-size:24px;font-weight:800;margin-bottom:8px}.modal p{font-size:13px;color:var(--muted);line-height:1.5;margin-bottom:14px}.modal .btn{width:100%;flex:none}.banner{font-size:11px;color:#768095;line-height:1.5;padding:0 2px 2px}@media(min-width:720px){.stats{grid-template-columns:repeat(4,1fr)}}
+</style>
+</head>
+<body>
+<div class="app">
+  <section class="hero">
+    <div class="row">
+      <div class="icon"><svg viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069Zm0 5.838A6.162 6.162 0 1 0 12 18a6.162 6.162 0 0 0 0-12.324Zm6.406-1.441a1.44 1.44 0 1 0 0 2.88 1.44 1.44 0 0 0 0-2.88Z"/></svg></div>
+      <div style="flex:1">
+        <h1>Instagram Beta</h1>
+        <div class="sub">Feito para iPhone, com instruções simples e visual de app</div>
+        <div class="pill" id="pill"><span class="dot"></span><span id="pillText">Parado</span></div>
+      </div>
+    </div>
+  </section>
+  <section class="card">
+    <div class="status">
+      <div class="small">Status</div>
+      <div class="big" id="mainstatus">Pronto para iniciar</div>
+      <div class="desc" id="substatus">Se você não entende de programação, siga os 3 passos abaixo. O ideal é usar no Safari do iPhone e adicionar à Tela de Início.</div>
+    </div>
+    <div class="stats">
+      <div class="stat"><b id="checks">0</b><span>Checagens</span></div>
+      <div class="stat"><b id="next">5s</b><span>Próxima</span></div>
+      <div class="stat"><b id="running">0s</b><span>Rodando</span></div>
+      <div class="stat"><b id="fails">0</b><span>Falhas</span></div>
+    </div>
+    <div class="field"><input id="proxyUrl" value="http://localhost:8787/api/status"></div>
+    <div class="field"><input id="targetUrl" value="https://testflight.apple.com/join/instagram"></div>
+    <div class="toggle"><div><strong>Usar backend/proxy local</strong><small>Ative para a checagem ficar funcional de verdade. Sem isso, o navegador do iPhone fica limitado.</small></div><button class="switch on" id="proxyToggle"></button></div>
+    <div class="toggle"><div><strong>Abrir automaticamente</strong><small>Se o iPhone bloquear, você ainda terá o botão grande para abrir manualmente.</small></div><button class="switch on" id="autoToggle"></button></div>
+    <div class="btnrow">
+      <button class="btn primary" id="startBtn">Iniciar checagem a cada 5 segundos</button>
+      <button class="btn danger" id="stopBtn" style="display:none">Parar</button>
+    </div>
+    <div class="btnrow">
+      <button class="btn secondary" id="notifBtn">Ativar notificações</button>
+      <button class="btn secondary" id="openBtn">Abrir link agora</button>
+      <button class="btn secondary" id="testBtn">Simular vaga</button>
+    </div>
+    <div class="hint">Depois de abrir no Safari, toque em Compartilhar e escolha “Adicionar à Tela de Início”.</div>
+  </section>
+  <section class="card steps">
+    <h2>Passo a passo simples</h2>
+    <ol>
+      <li>Abra esta página no Safari do iPhone.</li>
+      <li>Toque em Compartilhar e depois em “Adicionar à Tela de Início”.</li>
+      <li>Abra o ícone criado e toque em “Iniciar checagem a cada 5 segundos”.</li>
+    </ol>
+  </section>
+  <section class="card log">
+    <div class="logtop"><h2>Log</h2><button id="clearBtn">Limpar</button></div>
+    <div class="items" id="items"></div>
+  </section>
+</div>
+<div class="overlay" id="overlay">
+  <div class="modal">
+    <h2>Vaga detectada</h2>
+    <p>Toque no botão abaixo para abrir o TestFlight agora.</p>
+    <button class="btn primary" id="openDetectedBtn">Abrir link</button>
+    <button class="btn secondary" id="closeDetectedBtn" style="margin-top:10px">Fechar</button>
+  </div>
+</div>
+<script>
+const INTERVAL_MS = 5000; const $ = id => document.getElementById(id); const state = { running:false, checks:0, next:5, runningSec:0, fails:0, useProxy:true, autoOpen:true, t1:null, t2:null, t3:null, simulate:false, audioCtx:null };
+const els = { pill:$('pill'), pillText:$('pillText'), main:$('mainstatus'), sub:$('substatus'), checks:$('checks'), next:$('next'), running:$('running'), fails:$('fails'), proxyUrl:$('proxyUrl'), targetUrl:$('targetUrl'), proxyToggle:$('proxyToggle'), autoToggle:$('autoToggle'), startBtn:$('startBtn'), stopBtn:$('stopBtn'), notifBtn:$('notifBtn'), openBtn:$('openBtn'), testBtn:$('testBtn'), clearBtn:$('clearBtn'), items:$('items'), overlay:$('overlay'), openDetectedBtn:$('openDetectedBtn'), closeDetectedBtn:$('closeDetectedBtn') };
+function now(){return new Date().toLocaleTimeString('pt-BR',{hour12:false})}
+function log(msg, cls=''){const row=document.createElement('div');row.className='item';row.innerHTML=`<div class="time">${now()}</div><div class="msg ${cls}">${msg}</div>`;els.items.prepend(row);while(els.items.children.length>100)els.items.lastChild.remove()}
+function update(){els.checks.textContent=state.checks;els.next.textContent=`${state.next}s`;els.running.textContent=state.runningSec<60?`${state.runningSec}s`:`${Math.floor(state.runningSec/60)}m`;els.fails.textContent=state.fails}
+function setRunning(flag){state.running=flag;els.startBtn.style.display=flag?'none':'inline-flex';els.stopBtn.style.display=flag?'inline-flex':'none';els.pill.classList.toggle('run',flag);els.pillText.textContent=flag?'Monitorando':'Parado'}
+function setStatus(main, sub){els.main.textContent=main;els.sub.textContent=sub}
+function openTarget(){window.open(els.targetUrl.value.trim(),'_blank','noopener,noreferrer')}
+function notifyUser(){if('Notification' in window && Notification.permission==='granted'){new Notification('Vaga detectada no Instagram Beta',{body:'Toque para abrir o TestFlight.'})}}
+function beep(){try{state.audioCtx=state.audioCtx||new(window.AudioContext||window.webkitAudioContext)();const ctx=state.audioCtx;const o=ctx.createOscillator();const g=ctx.createGain();o.type='sine';o.frequency.value=880;o.connect(g);g.connect(ctx.destination);g.gain.setValueAtTime(0.001,ctx.currentTime);g.gain.exponentialRampToValueAtTime(0.15,ctx.currentTime+0.02);g.gain.exponentialRampToValueAtTime(0.001,ctx.currentTime+0.3);o.start();o.stop(ctx.currentTime+0.3)}catch(e){}}
+function showFound(){els.overlay.classList.add('show')}
+function hideFound(){els.overlay.classList.remove('show')}
+function found(origin){setStatus('Vaga detectada','Toque em abrir para ir ao TestFlight.');log(`Vaga encontrada por ${origin}.`,'ok');notifyUser();beep();showFound();if(state.autoOpen){openTarget();log('Tentativa de abertura automática executada.','ok')}}
+async function proxyCheck(){try{const resp=await fetch(els.proxyUrl.value.trim(),{cache:'no-store'});const data=await resp.json();if(state.simulate){state.simulate=false;found('simulação');return}if(data.available){found('backend');return}else if(data.unavailable){setStatus('Sem vagas no momento',data.reason||'Beta cheio ou indisponível.');log(`Sem vagas: ${data.reason||'beta indisponível'}`)}else{setStatus('Checagem inconclusiva',data.reason||'Estado não confirmado.');log(`Checagem inconclusiva: ${data.reason||'estado não confirmado'}`)}}catch(err){state.fails++;setStatus('Erro ao falar com backend/proxy',err.message);log(`Erro no backend/proxy: ${err.message}`,'err')}}
+async function browserCheck(){try{await fetch(els.targetUrl.value.trim(),{mode:'no-cors',cache:'no-store'});setStatus('Checagem limitada no navegador','Sem backend, o iPhone não confirma a vaga diretamente por CORS.');log('Checagem direta executada, mas sem confirmação real.');}catch(err){state.fails++;setStatus('Falha na checagem direta','Use backend/proxy para leitura real.');log('Falha na tentativa direta do navegador.','err')}}
+async function check(){state.checks++;state.next=5;setStatus('Verificando agora', state.useProxy ? 'Consultando backend/proxy.' : 'Consultando diretamente no navegador.');update();if(state.useProxy){await proxyCheck()}else{if(state.simulate){state.simulate=false;found('simulação');return}await browserCheck()}els.next.textContent='5s'}
+function start(){clearAll();setRunning(true);state.next=5;state.runningSec=0;setStatus('Monitorando a cada 5 segundos','Deixe esta página aberta ou instalada na Tela de Início.');log('Monitoramento iniciado.','ok');update();check();state.t1=setInterval(()=>{state.runningSec++;update()},1000);state.t2=setInterval(()=>{state.next=Math.max(0,state.next-1);update()},1000);state.t3=setInterval(check,INTERVAL_MS)}
+function stop(){clearAll();setRunning(false);state.next=5;setStatus('Monitoramento parado','Toque em iniciar para voltar a monitorar.');log('Monitoramento parado.');update()}
+function clearAll(){clearInterval(state.t1);clearInterval(state.t2);clearInterval(state.t3)}
+function requestNotifications(){if(!('Notification' in window)){log('Este navegador não suporta notificações.','err');return}Notification.requestPermission().then(p=>{if(p==='granted'){log('Notificações ativadas.','ok')}else{log('Notificações recusadas ou bloqueadas.','err')}})}
+els.proxyToggle.onclick=()=>{state.useProxy=!state.useProxy;els.proxyToggle.classList.toggle('on',state.useProxy);log(state.useProxy?'Modo backend/proxy ativado.':'Modo navegador puro ativado.')}
+els.autoToggle.onclick=()=>{state.autoOpen=!state.autoOpen;els.autoToggle.classList.toggle('on',state.autoOpen);log(state.autoOpen?'Tentativa de abertura automática ativada.':'Tentativa de abertura automática desativada.')}
+els.startBtn.onclick=start;els.stopBtn.onclick=stop;els.notifBtn.onclick=requestNotifications;els.openBtn.onclick=openTarget;els.testBtn.onclick=()=>{state.simulate=true;log('Simulação armada para a próxima checagem.','ok');if(!state.running)start()};els.clearBtn.onclick=()=>{els.items.innerHTML='';log('Log limpo.')};els.openDetectedBtn.onclick=openTarget;els.closeDetectedBtn.onclick=hideFound;els.overlay.onclick=e=>{if(e.target===els.overlay)hideFound()};log('PWA pronta e explicada de forma simples.');update();
+</script>
+</body>
+</html>
