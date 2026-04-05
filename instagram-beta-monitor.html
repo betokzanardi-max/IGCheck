@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>Instagram Beta Monitor</title>
+<style>
+body {font-family: -apple-system, sans-serif; background: #0b0b0f; color: #f5f7fb; padding: 20px; max-width: 400px; margin: 0 auto; line-height: 1.5;}
+.card {background: #14141b; border-radius: 20px; padding: 20px; border: 1px solid rgba(255,255,255,0.1); box-shadow: 0 20px 40px rgba(0,0,0,0.5);}
+h1 {font-size: 28px; margin-bottom: 10px;}
+.status {text-align: center; margin: 20px 0;}
+.big {font-size: 24px; font-weight: bold; margin: 10px 0;}
+.btn {display: block; width: 100%; padding: 15px; margin: 10px 0; border-radius: 12px; font-size: 16px; font-weight: bold; border: none; cursor: pointer;}
+.primary {background: linear-gradient(135deg, #f09433, #e6683c, #dc2743); color: white;}
+.secondary {background: #1b1b24; color: #f5f7fb; border: 1px solid rgba(255,255,255,0.2);}
+.stats {display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin: 20px 0;}
+.stat {text-align: center; padding: 15px; background: #1b1b24; border-radius: 12px; border: 1px solid rgba(255,255,255,0.1);}
+.stat b {display: block; font-size: 22px;}
+.log {max-height: 200px; overflow: auto; background: #1b1b24; border-radius: 12px; padding: 15px; border: 1px solid rgba(255,255,255,0.1); font-size: 13px;}
+.item {display: flex; gap: 10px; padding: 8px 0; border-bottom: 1px solid rgba(255,255,255,0.05);}
+.time {min-width: 70px; color: #768095;}
+.overlay {display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.8); z-index: 1000;}
+.overlay.show {display: flex; align-items: center; justify-content: center; padding: 20px;}
+.modal {background: #14141b; border-radius: 20px; padding: 30px; max-width: 350px; text-align: center; border: 1px solid rgba(255,255,255,0.2);}
+.pill {display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; border-radius: 20px; background: rgba(49,211,139,0.2); color: #31d38b; font-size: 12px; font-weight: bold;}
+@keyframes pulse {50% {opacity: 0.5;}}
+.dot {width: 8px; height: 8px; border-radius: 50%; background: #31d38b; animation: pulse 1s infinite;}
+</style>
+</head>
+<body>
+<div class="card">
+  <h1>🎯 Instagram Beta</h1>
+  <p>Monitor de vagas no TestFlight</p>
+  <div class="status">
+    <div class="pill" id="pill"><span class="dot"></span><span id="pillText">Parado</span></div>
+    <div class="big" id="status">Toque para iniciar</div>
+  </div>
+  <div class="stats">
+    <div class="stat"><b id="checks">0</b><span>Checagens</span></div>
+    <div class="stat"><b id="time">5s</b><span>Próxima</span></div>
+  </div>
+  <button class="btn primary" id="startBtn">🚀 Iniciar monitor</button>
+  <button class="btn secondary" id="openBtn">🔗 Abrir TestFlight</button>
+  <button class="btn secondary" id="testBtn">🧪 Testar alarme</button>
+  <div class="log" id="log"></div>
+</div>
+<div class="overlay" id="overlay">
+  <div class="modal">
+    <h2>🎉 Vaga encontrada!</h2>
+    <p>Toque para abrir o TestFlight</p>
+    <button class="btn primary" id="openAlert">Abrir agora</button>
+  </div>
+</div>
+<script>
+const INTERVAL = 5000;
+let interval, running = false, checks = 0, nextCheck = 5;
+const els = {
+  pill: document.getElementById('pill'),
+  status: document.getElementById('status'),
+  checks: document.getElementById('checks'),
+  time: document.getElementById('time'),
+  log: document.getElementById('log'),
+  startBtn: document.getElementById('startBtn'),
+  openBtn: document.getElementById('openBtn'),
+  testBtn: document.getElementById('testBtn'),
+  overlay: document.getElementById('overlay')
+};
+function log(msg) {
+  const div = document.createElement('div');
+  div.className = 'item';
+  div.innerHTML = `<div class="time">${new Date().toLocaleTimeString()}</div><div class="msg">${msg}</div>`;
+  els.log.prepend(div);
+  els.log.scrollTop = 0;
+}
+function update() {
+  els.checks.textContent = checks;
+  els.time.textContent = `${nextCheck}s`;
+}
+function showAlert() {
+  els.overlay.classList.add('show');
+}
+function hideAlert() {
+  els.overlay.classList.remove('show');
+}
+function checkStatus() {
+  checks++;
+  nextCheck = 5;
+  log('Checando TestFlight...');
+  // Simulação - substitua por fetch real se tiver backend
+  setTimeout(() => {
+    const hasSpot = Math.random() > 0.8; // 20% chance de simular vaga
+    if (hasSpot) {
+      els.status.textContent = '🎉 Vaga encontrada!';
+      showAlert();
+      log('✅ Vaga detectada!');
+    } else {
+      els.status.textContent = 'Sem vagas ainda';
+      log('❌ Sem vagas agora');
+    }
+    update();
+  }, 1000);
+}
+function start() {
+  running = true;
+  els.startBtn.textContent = '⏹️ Parar';
+  els.pillText.textContent = 'Rodando';
+  log('🚀 Monitor iniciado');
+  checkStatus();
+  interval = setInterval(checkStatus, INTERVAL);
+  update();
+}
+function stop() {
+  running = false;
+  clearInterval(interval);
+  els.startBtn.textContent = '🚀 Iniciar monitor';
+  els.pillText.textContent = 'Parado';
+  els.status.textContent = 'Parado';
+  log('⏹️ Monitor parado');
+}
+els.startBtn.onclick = () => running ? stop() : start();
+els.openBtn.onclick = () => window.open('https://testflight.apple.com/join/instagram', '_blank');
+els.testBtn.onclick = () => { log('🧪 Teste de vaga'); showAlert(); };
+els.openAlert.onclick = () => { hideAlert(); window.open('https://testflight.apple.com/join/instagram', '_blank'); };
+document.onclick = (e) => { if (e.target.classList.contains('overlay')) hideAlert(); };
+log('✅ Página carregada. Toque em iniciar.');
+</script>
+</body>
+</html>
